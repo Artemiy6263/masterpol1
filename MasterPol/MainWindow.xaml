@@ -1,0 +1,135 @@
+<Window x:Class="MasterPol.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Мастер пол — управление партнёрами"
+        Height="650" Width="1100"
+        FontFamily="{StaticResource MainFont}"
+        Background="{StaticResource MainBgBrush}"
+        Icon="Resources/MasterPol.ico"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Шапка с логотипом -->
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBgBrush}" Padding="16,10">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Image Source="Resources/MasterPol.png"
+                       Height="56" Stretch="Uniform"
+                       VerticalAlignment="Center" />
+                <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="Мастер пол" FontSize="22" FontWeight="SemiBold" />
+                    <TextBlock Text="Учёт партнёров и реализации продукции" FontSize="13" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Основной контент -->
+        <TabControl Grid.Row="1" Margin="8" Background="{StaticResource MainBgBrush}">
+
+            <TabItem Header="Партнёры">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="Обновить" Click="RefreshPartners_Click" />
+                        <Button Content="Добавить" Click="AddPartner_Click" Style="{StaticResource AccentButton}" />
+                        <Button Content="Изменить" Click="EditPartner_Click" />
+                        <Button Content="Удалить" Click="DeletePartner_Click" />
+                    </StackPanel>
+
+                    <DataGrid x:Name="PartnersGrid"
+                              Grid.Row="1"
+                              SelectionChanged="PartnersGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding IdPartner}" Width="60" />
+                            <DataGridTextColumn Header="Тип" Binding="{Binding TypeName}" Width="100" />
+                            <DataGridTextColumn Header="Наименование" Binding="{Binding NamePartner}" Width="220" />
+                            <DataGridTextColumn Header="Директор" Binding="{Binding Director}" Width="200" />
+                            <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="180" />
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="140" />
+                            <DataGridTextColumn Header="ИНН" Binding="{Binding Inn}" Width="110" />
+                            <DataGridTextColumn Header="Рейтинг" Binding="{Binding Rating}" Width="70" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Border Grid.Row="2" Background="{StaticResource SecondaryBgBrush}"
+                            Padding="10" Margin="0,8,0,0" CornerRadius="4">
+                        <StackPanel x:Name="PartnerInfoPanel">
+                            <TextBlock x:Name="PartnerInfoText"
+                                       Text="Выберите партнёра, чтобы увидеть объём продаж и скидку."
+                                       FontSize="14" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Продукция">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="Обновить" Click="RefreshProducts_Click" />
+                    </StackPanel>
+
+                    <DataGrid x:Name="ProductsGrid" Grid.Row="1">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60" />
+                            <DataGridTextColumn Header="Артикул" Binding="{Binding Articul}" Width="100" />
+                            <DataGridTextColumn Header="Наименование" Binding="{Binding ProductName}" Width="320" />
+                            <DataGridTextColumn Header="Тип" Binding="{Binding TypeName}" Width="180" />
+                            <DataGridTextColumn Header="Мин. цена для партнёра"
+                                                Binding="{Binding MinPricePartner, StringFormat=N2}"
+                                                Width="180" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="История продаж">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="Обновить" Click="RefreshSales_Click" />
+                    </StackPanel>
+
+                    <DataGrid x:Name="SalesGrid" Grid.Row="1">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Дата"
+                                                Binding="{Binding Date, StringFormat=dd.MM.yyyy}" Width="100" />
+                            <DataGridTextColumn Header="Партнёр" Binding="{Binding PartnerName}" Width="220" />
+                            <DataGridTextColumn Header="Продукция" Binding="{Binding ProductName}" Width="320" />
+                            <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="80" />
+                            <DataGridTextColumn Header="Цена"
+                                                Binding="{Binding MinPricePartner, StringFormat=N2}" Width="100" />
+                            <DataGridTextColumn Header="Сумма"
+                                                Binding="{Binding Amount, StringFormat=N2}" Width="120" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+        <StatusBar Grid.Row="2" Background="{StaticResource SecondaryBgBrush}">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" Text="Готово" />
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
